@@ -1,7 +1,7 @@
 services:
   landing-page:
     build: .
-    container_name: ai-invoice-extractor-landing
+    container_name: ai-rag-pro-extractor-landing
     restart: unless-stopped
     ports:
       - "8505:8505"
