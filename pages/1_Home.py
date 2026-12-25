@@ -10,6 +10,9 @@ import streamlit as st
 # ============================================================
 
 ASSETS_DIR = Path(__file__).resolve().parent.parent / "assets"
+APP_URL = (
+    os.getenv("RAG_APP_URL", "https://rag.fromadatasolutions.nl").strip()
+)
 
 
 def show_demo_image(filename, caption):
@@ -77,13 +80,11 @@ with hero_left:
             use_container_width=True
         )
 
-    app_url = os.getenv("RAG_APP_URL", "").strip()
-
-    if app_url.startswith(("https://", "http://")):
+    if APP_URL.startswith(("https://", "http://")):
 
         st.link_button(
             "Launch RAG Analyzer Pro ↗",
-            app_url,
+            APP_URL,
             type="primary",
             use_container_width=True
         )
@@ -402,5 +403,14 @@ with st.container(border=True):
         st.page_link(
             "pages/5_Contact.py",
             label="Request a demo",
+            use_container_width=True
+        )
+
+    if APP_URL.startswith(("https://", "http://")):
+
+        st.link_button(
+            "Launch RAG Analyzer Pro ↗",
+            APP_URL,
+            type="primary",
             use_container_width=True
         )
